@@ -1,0 +1,36 @@
+# ==============================================
+# MAKEFILE PARA macOS
+# ==============================================
+
+# Configurações
+CXX = clang++
+CXXFLAGS = -std=c++17 -Wall -O2 -I/opt/homebrew/include
+
+# Bibliotecas específicas do macOS
+LDFLAGS = -L/opt/homebrew/lib \
+          -lglfw -lGLEW -lassimp -lpng \
+          -framework OpenGL \
+          -framework Cocoa \
+          -framework IOKit \
+          -framework CoreVideo
+
+# Arquivos fonte
+SRC = src/Main.cpp src/GameLogic.cpp src/UIRenderer.cpp src/lodepng.cpp \
+      src/TextRenderer.cpp src/Shader.cpp src/ResourceManager.cpp \
+      src/Camera.cpp src/Player.cpp src/SceneRenderer.cpp \
+      src/ShadowRenderer.cpp src/HUDManager.cpp
+OUT = $(if $(BIN),$(BIN),primalskyway)
+
+# Regras
+.PHONY: all run clean setup
+
+all: $(OUT)
+
+$(OUT): $(SRC)
+	$(CXX) $(CXXFLAGS) $(SRC) -o $(OUT) $(LDFLAGS)
+
+run: $(OUT)
+	./$(OUT)
+
+clean:
+	rm -f $(OUT) *.o

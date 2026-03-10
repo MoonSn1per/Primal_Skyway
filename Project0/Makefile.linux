@@ -1,0 +1,32 @@
+# ==============================================
+# MAKEFILE PARA LINUX
+# ==============================================
+
+# Configurações
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -O2
+
+# Bibliotecas específicas do Linux
+LDFLAGS = -lglfw -lGLEW -lassimp -lpng -lGL -lm -ldl -lpthread \
+          -lX11 -lXrandr -lXinerama -lXi -lXxf86vm
+
+# Arquivos fonte
+SRC = src/Main.cpp src/GameLogic.cpp src/UIRenderer.cpp src/lodepng.cpp \
+      src/TextRenderer.cpp src/Shader.cpp src/ResourceManager.cpp \
+      src/Camera.cpp src/Player.cpp src/SceneRenderer.cpp \
+      src/ShadowRenderer.cpp src/HUDManager.cpp
+OUT = $(if $(BIN),$(BIN),primalskyway)
+
+# Regras
+.PHONY: all run clean setup
+
+all: $(OUT)
+
+$(OUT): $(SRC)
+	$(CXX) $(CXXFLAGS) $(SRC) -o $(OUT) $(LDFLAGS)
+
+run: $(OUT)
+	./$(OUT)
+
+clean:
+	rm -f $(OUT) *.o

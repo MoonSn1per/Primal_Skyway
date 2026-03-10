@@ -1,0 +1,22 @@
+-> Criação do ambiente OPENGL;
+-> Criação de uma plataforma inicial;
+-> Inicialmente utilizámos um cubo como personagem;
+-> Introdução da mecânica de colisão do cubo com a plataforma inicial;
+-> Configuração das mecânicas básicas(Movimento e salto);
+-> Criação de outras plataformas em lugares fixos e interaçao com o cubo principal;
+-> Implementaçao de um loop em q caso o personagem caia volta para a plataforma inicial, permitindo tentar novamente, ao inves de cair no void;
+-> Implementaçao de um sistema de aleatorização das plataformas, em altura;
+-> Ajuste de gravidade, de modo ao salto para a plataforma seguinte não ser impossível;
+-> Ajuste da variação das plataformas;
+-> Implementação de um sistema de aleatorização das plataformas, horizontalmente, dificultando o jogo;
+-> Criação de 5 níveis com dificuldades sucessivamente maiores;
+-> A distância entre as plataformas assim como as variações horizontais e verticais aumentam com o progresso pelos níveis;
+-> Implementaçao de uma varição de câmara entre 1ª e 3ª pessoa;
+-> Introdução dos objetos como personagem;
+-> Adição das texturas aos personagens;
+-> Criação de um menu inicial com 4 opcoes(Start, Skins, Instruções, Sair);
+-> Adição de plataformas móveis no nível 3;
+-> Adição de um nível EXTRA com um aspeto 2D(Câmara lateral, e apenas 2 eixos);
+-> Adição de plataformas que aparecem e desaparecem no nível EXTRA;
+-> Melhoria e correção de alguns bugs relativos á mecânica de colisão com as plataformas
+-> Organização do código e geração de documentação com recurso a Doxygen;
